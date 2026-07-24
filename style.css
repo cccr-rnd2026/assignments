@@ -1,0 +1,110 @@
+/* style.css */
+:root {
+    --primary: #1a202c; /* 메인 버튼 색상 */
+    --secondary: #edf2f7; /* 서브 버튼 색상 */
+    --text-main: #2d3748;
+    --text-sub: #718096;
+}
+
+body { 
+    font-family: 'Pretendard', sans-serif; 
+    /* 은은하고 고급스러운 배경 그라데이션 */
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4ebf5 100%); 
+    min-height: 100vh; 
+    margin: 0; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    color: var(--text-main); 
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.container { 
+    width: 100%; 
+    max-width: 500px; 
+}
+
+header { 
+    text-align: center; 
+    margin-bottom: 40px; 
+}
+
+header h1 { 
+    font-size: 28px; 
+    font-weight: 700; 
+    margin: 0 0 8px 0; 
+    letter-spacing: -0.5px; 
+}
+
+header p { 
+    font-size: 15px; 
+    color: var(--text-sub); 
+    margin: 0; 
+}
+
+/* 카드 디자인 */
+.project-card { 
+    background: rgba(255, 255, 255, 0.95); 
+    border-radius: 20px; 
+    padding: 30px; 
+    margin-bottom: 24px; 
+    /* 부드러운 그림자로 입체감 부여 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0,0,0,0.02); 
+    border: 1px solid rgba(255,255,255,1); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.project-card:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); 
+}
+
+.project-card h2 { 
+    font-size: 20px; 
+    font-weight: 600; 
+    margin: 0 0 20px 0; 
+    color: var(--primary);
+}
+
+.button-group { 
+    display: flex; 
+    gap: 12px; 
+}
+
+.btn { 
+    flex: 1; 
+    display: inline-block; 
+    text-decoration: none; 
+    padding: 14px 16px; 
+    border-radius: 12px; 
+    font-size: 14px; 
+    font-weight: 600; 
+    text-align: center; 
+    transition: all 0.2s ease; 
+}
+
+.btn.primary { 
+    background-color: var(--primary); 
+    color: #ffffff; 
+}
+
+.btn.primary:hover { 
+    background-color: #2d3748; 
+    transform: scale(1.02); 
+}
+
+.btn.secondary { 
+    background-color: var(--secondary); 
+    color: #4a5568; 
+}
+
+.btn.secondary:hover { 
+    background-color: #e2e8f0; 
+    color: var(--primary); 
+    transform: scale(1.02); 
+}
+
+@media (max-width: 480px) {
+    .button-group { flex-direction: column; }
+}
