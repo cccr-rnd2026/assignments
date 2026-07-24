@@ -1,110 +1,149 @@
 /* style.css */
 :root {
-    --primary: #1a202c; /* 메인 버튼 색상 */
-    --secondary: #edf2f7; /* 서브 버튼 색상 */
-    --text-main: #2d3748;
-    --text-sub: #718096;
+    --primary-color: #0f172a; /* 고급스러운 다크 네이비 */
+    --accent-color: #3b82f6; /* 포인트 블루 */
+    --bg-color: #f8fafc;
+    --text-main: #1e293b;
+    --text-sub: #64748b;
 }
 
-body { 
-    font-family: 'Pretendard', sans-serif; 
-    /* 은은하고 고급스러운 배경 그라데이션 */
-    background: linear-gradient(135deg, #f5f7fa 0%, #e4ebf5 100%); 
-    min-height: 100vh; 
-    margin: 0; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    color: var(--text-main); 
-    padding: 40px 20px;
-    box-sizing: border-box;
+body {
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-main);
 }
 
-.container { 
-    width: 100%; 
-    max-width: 500px; 
+/* 상단 배너 디자인 */
+.hero-banner {
+    /* 멋진 IT/네트워크 느낌의 무료 고화질 이미지 적용 */
+    background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
 }
 
-header { 
-    text-align: center; 
-    margin-bottom: 40px; 
+.banner-content h1 {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 15px 0;
 }
 
-header h1 { 
-    font-size: 28px; 
-    font-weight: 700; 
-    margin: 0 0 8px 0; 
-    letter-spacing: -0.5px; 
+.banner-content p {
+    color: #94a3b8;
+    font-size: 18px;
+    margin: 0;
+    font-weight: 400;
 }
 
-header p { 
-    font-size: 15px; 
-    color: var(--text-sub); 
-    margin: 0; 
+/* 메인 컨텐츠 래퍼 (배너 위로 겹치게 끌어올림) */
+.content-wrapper {
+    max-width: 900px; /* 전체 너비를 넓게 사용 */
+    margin: -80px auto 60px auto; /* -80px로 배너 위로 겹치게 만듦 */
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
 }
 
-/* 카드 디자인 */
-.project-card { 
-    background: rgba(255, 255, 255, 0.95); 
-    border-radius: 20px; 
-    padding: 30px; 
-    margin-bottom: 24px; 
-    /* 부드러운 그림자로 입체감 부여 */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0,0,0,0.02); 
-    border: 1px solid rgba(255,255,255,1); 
-    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+/* 카드 그리드 레이아웃 (PC에선 양옆, 모바일에선 위아래) */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
 }
 
-.project-card:hover { 
-    transform: translateY(-4px); 
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); 
+/* 개별 프로젝트 카드 */
+.project-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
 }
 
-.project-card h2 { 
-    font-size: 20px; 
-    font-weight: 600; 
-    margin: 0 0 20px 0; 
-    color: var(--primary);
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
 }
 
-.button-group { 
-    display: flex; 
-    gap: 12px; 
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
-.btn { 
-    flex: 1; 
-    display: inline-block; 
-    text-decoration: none; 
-    padding: 14px 16px; 
-    border-radius: 12px; 
-    font-size: 14px; 
-    font-weight: 600; 
-    text-align: center; 
-    transition: all 0.2s ease; 
+.card-icon {
+    font-size: 28px;
+    margin-right: 12px;
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 12px;
 }
 
-.btn.primary { 
-    background-color: var(--primary); 
-    color: #ffffff; 
+.project-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--primary-color);
 }
 
-.btn.primary:hover { 
-    background-color: #2d3748; 
-    transform: scale(1.02); 
+.card-desc {
+    color: var(--text-sub);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+    flex-grow: 1;
 }
 
-.btn.secondary { 
-    background-color: var(--secondary); 
-    color: #4a5568; 
+/* 버튼 그룹 및 스타일 */
+.button-group {
+    display: flex;
+    gap: 10px;
 }
 
-.btn.secondary:hover { 
-    background-color: #e2e8f0; 
-    color: var(--primary); 
-    transform: scale(1.02); 
+.btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px 0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
 
-@media (max-width: 480px) {
+.btn.primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: #2563eb;
+}
+
+.btn.secondary {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btn.secondary:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+/* 모바일 환경 최적화 */
+@media (max-width: 600px) {
+    .banner-content h1 { font-size: 32px; }
+    .content-wrapper { margin-top: -50px; }
     .button-group { flex-direction: column; }
 }

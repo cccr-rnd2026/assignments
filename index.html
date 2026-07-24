@@ -3,36 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCCR R&D 2026 과제 모음</title>
-    <!-- 세련된 한글 폰트(Pretendard) 적용 -->
+    <title>CCCR R&D 2026 연구 과제</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
-    <!-- ⭐️ 여기서 style.css 파일을 불러옵니다 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🚀 과제 포트폴리오</h1>
-            <p>CCCR R&D 2026 Projects</p>
-        </header>
-
-        <!-- GPU 프로젝트 섹션 -->
-        <div class="project-card">
-            <h2>GPU 프로젝트</h2>
-            <div class="button-group">
-                <a href="https://cccr-rnd2026.github.io/gpu.github.io/" class="btn primary" target="_blank">홈페이지 보기</a>
-                <a href="https://github.com/cccr-rnd2026/cccr-rnd2026.github.io" class="btn secondary" target="_blank">GitHub 소스</a>
-            </div>
-        </div>
-
-        <!-- Edge 프로젝트 섹션 -->
-        <div class="project-card">
-            <h2>Edge 프로젝트</h2>
-            <div class="button-group">
-                <a href="https://cccr-rnd2026.github.io/edge.github.io/" class="btn primary" target="_blank">홈페이지 보기</a>
-                <a href="https://github.com/cccr-rnd2026/edge.github.io" class="btn secondary" target="_blank">GitHub 소스</a>
-            </div>
+    <!-- 상단 배너 영역 -->
+    <div class="hero-banner">
+        <div class="banner-content">
+            <h1>CCCR R&D 2026</h1>
+            <p>차세대 클라우드 및 엣지 컴퓨팅 연구 과제 포트폴리오</p>
         </div>
     </div>
+
+    <!-- 메인 컨텐츠 (링크 카드) 영역 -->
+    <main class="content-wrapper">
+        <div class="project-grid">
+            
+            <!-- GPU 프로젝트 레이아웃 -->
+            <article class="project-card">
+                <div class="card-header">
+                    <span class="card-icon">🖥️</span>
+                    <h2>GPU Project</h2>
+                </div>
+                <p class="card-desc">GPU 인프라 최적화 및 활용을 위한 R&D 연구 개발 결과물입니다.</p>
+                <div class="button-group">
+                    <a href="https://cccr-rnd2026.github.io/gpu.github.io/" class="btn primary" target="_blank">홈페이지 방문</a>
+                    <a href="https://github.com/cccr-rnd2026/cccr-rnd2026.github.io" class="btn secondary" target="_blank">GitHub 소스</a>
+                </div>
+            </article>
+
+            <!-- Edge 프로젝트 레이아웃 -->
+            <article class="project-card">
+                <div class="card-header">
+                    <span class="card-icon">⚡</span>
+                    <h2>Edge Project</h2>
+                </div>
+                <p class="card-desc">엣지 컴퓨팅 환경에서의 데이터 분산 처리 및 서비스 아키텍처 연구입니다.</p>
+                <div class="button-group">
+                    <a href="https://cccr-rnd2026.github.io/edge.github.io/" class="btn primary" target="_blank">홈페이지 방문</a>
+                    <a href="https://github.com/cccr-rnd2026/edge.github.io" class="btn secondary" target="_blank">GitHub 소스</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
 </body>
 </html>
